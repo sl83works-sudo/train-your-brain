@@ -10,8 +10,22 @@
 
 body { font-family: 'Nunito', sans-serif; background: var(--c-bg); color: var(--c-text); min-height: 100vh; }
 
+/* SELETTORE ETA' DISABILITATO */
+select.age-off, .diff-label.age-off { opacity: 0.35; cursor: not-allowed; }
+
+/* INFO / DISCLAIMER */
+.info-btn { position: absolute; top: 0.9rem; right: 1.1rem; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--c-border); background: white; font-size: 1.1rem; cursor: pointer; }
+.info-btn:hover { border-color: var(--c-orange); }
+.info-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+.info-modal-overlay.open { display: flex; }
+.info-modal { background: white; border-radius: 16px; padding: 1.6rem; max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+.info-modal h2 { font-family: 'Fredoka One', cursive; color: var(--c-orange); margin-bottom: 0.8rem; font-size: 1.4rem; }
+.info-modal h3 { font-size: 0.9rem; color: var(--c-purple); margin: 0.9rem 0 0.3rem; }
+.info-modal p { font-size: 0.85rem; line-height: 1.6; color: var(--c-text); }
+.info-modal-close { position: absolute; top: 0.7rem; right: 0.9rem; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--c-muted); }
+
 /* HEADER */
-.header { background: linear-gradient(135deg,#fff9e6 0%,#ffefd4 50%,#fff0f6 100%); border-bottom: 2px solid var(--c-border); padding: 1.2rem 2rem 0.8rem; text-align: center; }
+.header { position: relative; background: linear-gradient(135deg,#fff9e6 0%,#ffefd4 50%,#fff0f6 100%); border-bottom: 2px solid var(--c-border); padding: 1.2rem 2rem 0.8rem; text-align: center; }
 .header h1 { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--c-orange); letter-spacing: 1px; }
 .header p { font-size: 0.9rem; color: var(--c-muted); margin-top: 0.2rem; }
 
@@ -120,24 +134,27 @@ canvas { display: block; border-radius: 8px; border: 1.5px solid var(--c-border)
 .diff-label-badge { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--c-purple); margin-bottom: 0.5rem; }
 
 /* CALCOLO */
-.calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px; width: 620px; max-width: 100%; }
-.calc-problem { border: 1.5px solid var(--c-border); border-radius: 10px; padding: 10px; background: #fafafa; display: flex; align-items: center; justify-content: center; min-height: 90px; }
-.calc-vertical { text-align: right; font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--c-text); }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; width: 620px; max-width: 100%; }
+.calc-problem { border: 1.5px solid var(--c-border); border-radius: 10px; padding: 10px; min-width: 0; overflow: hidden; background: #fafafa; display: flex; align-items: center; justify-content: center; min-height: 90px; }
+.calc-vertical { display: grid; grid-template-columns: auto 1.1em; column-gap: 4px; align-items: center; font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--c-text); }
+.calc-vertical .calc-num { text-align: right; justify-self: end; }
+.calc-vertical .calc-op { text-align: center; }
+.calc-vertical .calc-line, .calc-vertical .calc-answer-box { grid-column: 1 / -1; }
 .calc-op-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .calc-op { color: var(--c-orange); }
 .calc-line { border-top: 2px solid var(--c-text); margin-top: 4px; width: 100%; }
 .calc-answer-box { height: 1.4em; }
-.calc-horizontal { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--c-text); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.calc-horizontal { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--c-text); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; }
 .calc-blank { display: inline-block; width: 40px; border-bottom: 2px solid var(--c-text); height: 1.2em; }
 
 /* ANAGRAMMI */
 .anagram-list { display: flex; flex-direction: column; gap: 16px; width: 100%; }
 .anagram-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.anagram-tiles { display: flex; gap: 4px; }
-.anagram-tile { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--c-border); border-radius: 7px; background: #fafafa; font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--c-text); text-transform: uppercase; }
+.anagram-tiles { display: flex; gap: 4px; min-width: 0; max-width: 100%; }
+.anagram-tile { flex: 0 1 32px; min-width: 18px; height: 32px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--c-border); border-radius: 7px; background: #fafafa; font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--c-text); text-transform: uppercase; }
 .anagram-arrow { font-size: 1.2rem; color: var(--c-muted); }
 .anagram-hint { font-size: 0.75rem; color: var(--c-muted); font-style: italic; }
-.anagram-blank { flex: 1; min-width: 140px; border-bottom: 2px solid var(--c-text); height: 1.4em; }
+.anagram-blank { flex: 1 1 140px; min-width: 120px; border-bottom: 2px solid var(--c-text); height: 1.4em; }
 .anagram-tile.blank { border-style: dashed; background: white; }
 
 /* ORDINA LA FRASE */
@@ -188,6 +205,11 @@ canvas { display: block; border-radius: 8px; border: 1.5px solid var(--c-border)
 .instr-cmd { display: flex; align-items: center; gap: 4px; padding: 5px 10px; border: 2px solid var(--c-border); border-radius: 20px; background: #fafafa; font-weight: 700; font-size: 0.85rem; }
 .instr-cmd-num { color: var(--c-muted); font-size: 0.75rem; }
 
+/* EMOJI TWEMOJI */
+img.emoji { height: 1.15em; width: 1.15em; margin: 0 0.05em; vertical-align: -0.2em; }
+.flag-big { font-size: 2.6rem; line-height: 1; display: inline-flex; align-items: center; }
+.flag-big img.emoji { height: 1em; width: 1.4em; vertical-align: middle; }
+
 /* SINONIMI E CONTRARI */
 .synant-columns { display: flex; justify-content: space-between; gap: 60px; width: 100%; max-width: 520px; margin: 0 auto; }
 .synant-col { display: flex; flex-direction: column; gap: 16px; flex: 1; }
@@ -229,7 +251,7 @@ canvas { display: block; border-radius: 8px; border: 1.5px solid var(--c-border)
 /* STAMPA — A4 orizzontale, ogni scheda riempie l'intero foglio */
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
-  .controls, .header, .guide-btn, .parent-guide, .answer-key { display: none !important; }
+  .controls, .header, .guide-btn, .parent-guide, .answer-key, .info-modal-overlay { display: none !important; }
   body { background: white; }
   .puzzle-area { padding: 0; gap: 0; align-items: center; }
 

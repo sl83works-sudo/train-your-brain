@@ -7,10 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
 <div class="header">
+  <button class="info-btn" onclick="toggleInfoModal()" title="Informazioni e disclaimer" aria-label="Informazioni">ℹ️</button>
   <h1>Train your brain</h1>
   <p>Genera, stampa e allena la tua mente giocando — da un papà qualunque, con tanto amore 💛</p>
 </div>
@@ -64,6 +66,20 @@
   <div class="controls-row controls-actions">
     <button class="btn btn-gen" onclick="generate()">✨ Genera!</button>
     <button class="btn btn-print" onclick="window.print()">🖨️ Stampa</button>
+  </div>
+</div>
+
+<div class="info-modal-overlay" id="infoModalOverlay" onclick="if(event.target===this)toggleInfoModal()">
+  <div class="info-modal">
+    <button class="info-modal-close" onclick="toggleInfoModal()" aria-label="Chiudi">✕</button>
+    <h2>Informazioni</h2>
+    <p><strong>Train your brain</strong> è un progetto aperto (open source) e senza scopo di lucro, nato per offrire gratuitamente schede di attività stampabili a bambini, famiglie ed educatori. Non ci sono pubblicità, abbonamenti o vendita di prodotti.</p>
+    <h3>Privacy</h3>
+    <p>Le schede vengono generate interamente nel tuo browser. Il sito non richiede account, non raccoglie dati personali e non usa cookie di profilazione. Il nome del bambino eventualmente inserito resta sul tuo dispositivo e compare solo nella scheda che stampi. Il sito carica font e simboli grafici da servizi esterni (Google Fonts, jsDelivr/Twemoji), che possono registrare il normale accesso tecnico (es. indirizzo IP) secondo le proprie policy.</p>
+    <h3>Disclaimer</h3>
+    <p>Le schede hanno solo finalità ludico-didattica: non sono strumenti diagnostici, terapeutici o sostitutivi del lavoro di insegnanti, pedagogisti o specialisti. Pur curando i contenuti, non si garantisce l'assenza di errori o imprecisioni: si consiglia a un adulto di controllare le schede prima dell'uso. Le fasce d'età sono indicative. Il servizio è fornito "così com'è", senza garanzie di alcun tipo.</p>
+    <h3>Licenza e contributi</h3>
+    <p>Il progetto è condiviso con spirito di comunità: puoi usarlo, stamparlo e condividerlo liberamente per usi personali, familiari ed educativi non commerciali. Suggerimenti e segnalazioni di errori sono sempre benvenuti. 💛</p>
   </div>
 </div>
 

@@ -24,6 +24,10 @@ select.age-off, .diff-label.age-off { opacity: 0.35; cursor: not-allowed; }
 .info-modal p { font-size: 0.85rem; line-height: 1.6; color: var(--c-text); }
 .info-modal-close { position: absolute; top: 0.7rem; right: 0.9rem; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--c-muted); }
 
+/* FOOTER / CONTATORE VISITE */
+.site-footer { text-align: center; padding: 1.2rem 1rem 1.6rem; font-size: 0.8rem; color: var(--c-muted); font-weight: 700; }
+.site-footer img { vertical-align: middle; margin-left: 6px; }
+
 /* HEADER */
 .header { position: relative; background: linear-gradient(135deg,#fff9e6 0%,#ffefd4 50%,#fff0f6 100%); border-bottom: 2px solid var(--c-border); padding: 1.2rem 2rem 0.8rem; text-align: center; }
 .header h1 { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--c-orange); letter-spacing: 1px; }
@@ -251,7 +255,7 @@ img.emoji { height: 1.15em; width: 1.15em; margin: 0 0.05em; vertical-align: -0.
 /* STAMPA — A4 orizzontale, ogni scheda riempie l'intero foglio */
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
-  .controls, .header, .guide-btn, .parent-guide, .answer-key, .info-modal-overlay { display: none !important; }
+  .controls, .header, .guide-btn, .parent-guide, .answer-key, .info-modal-overlay, .site-footer { display: none !important; }
   body { background: white; }
   .puzzle-area { padding: 0; gap: 0; align-items: center; }
 

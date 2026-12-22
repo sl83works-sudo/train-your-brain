@@ -3060,3 +3060,21 @@ function generatePicross(area, diff, name) {
   addGuideBtn(card, 'picross');
   area.appendChild(card);
 }
+
+
+/* ==================== CONTATORE VISITE ANONIMO ====================
+   Badge di hits.sh: conta solo i caricamenti della pagina, senza cookie ne'
+   identificazione dei visitatori. Non viene contato in locale (file://,
+   localhost) per non falsare i numeri; se il servizio non risponde il
+   footer resta nascosto. Per cambiare servizio/chiave: modificare qui. */
+function initVisitCounter() {
+  var h = window.location.hostname;
+  if (!h || h === 'localhost' || h === '127.0.0.1') return;
+  var img = document.getElementById('visitCounter');
+  var box = document.getElementById('siteFooter');
+  if (!img || !box) return;
+  img.onload = function() { box.style.display = 'block'; };
+  img.onerror = function() { box.style.display = 'none'; };
+  img.src = 'https://hits.sh/sl83works-sudo.github.io/puzzle-per-te.svg?label=visite&color=f47c2f&style=flat-square';
+}
+initVisitCounter();
